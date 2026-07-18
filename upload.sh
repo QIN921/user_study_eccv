@@ -51,11 +51,15 @@ git remote add origin "$GITHUB_REPO"
 echo "Remote added: $GITHUB_REPO"
 echo ""
 
-echo "[5/6] Configuring git for large files..."
+echo "[5/6] Configuring git for large files and proxy..."
 git config core.autocrlf false
 git config core.safecrlf false
 git config http.postBuffer 524288000
 git config https.postBuffer 524288000
+
+echo "Configuring proxy (port 7897)..."
+git config http.proxy http://127.0.0.1:7897
+git config https.proxy http://127.0.0.1:7897
 
 echo "Setting up Git LFS for image files..."
 git lfs track "*.png"
