@@ -57,9 +57,9 @@ git config core.safecrlf false
 git config http.postBuffer 524288000
 git config https.postBuffer 524288000
 
-echo "Configuring proxy (port 7897)..."
-git config http.proxy http://127.0.0.1:7897
-git config https.proxy http://127.0.0.1:7897
+echo "Configuring proxy (SOCKS5, port 7897)..."
+git config http.proxy socks5://127.0.0.1:7897
+git config https.proxy socks5://127.0.0.1:7897
 
 echo "Setting up Git LFS for image files..."
 git lfs track "*.png"
